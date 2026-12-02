@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConsentCheck | Report a Dark Pattern</title>
+<style>
+:root{--navy:#17324d;--blue:#23659a;--ink:#1e2935;--muted:#64748b;--line:#dbe3ea;--bg:#f4f7fa;--white:#fff;--green:#176b4a;--pale:#eaf2f9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--navy);color:white;padding:26px 20px}header .inner,main,.foot{max-width:850px;margin:auto}header .brand{font-weight:800;letter-spacing:.4px;font-size:14px;text-transform:uppercase;color:#c9d9e8}h1{font-size:clamp(27px,5vw,38px);line-height:1.15;margin:10px 0}header p{margin:0;color:#e0eaf2;max-width:650px}.tag{display:inline-block;border:1px solid #7895ad;border-radius:99px;padding:4px 10px;font-size:12px;margin-top:16px}main{padding:28px 16px 40px}.intro{margin:0 0 20px;color:var(--muted)}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 8px 28px #1c35500a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:16px}.full{grid-column:1/-1}label{display:block;font-weight:650;margin-bottom:6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:8px;background:white;color:var(--ink);font:inherit}textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #d7e8f7;border-color:var(--blue)}.hint{font-size:12px;color:var(--muted);margin-top:5px}.required{color:#a12b2b}.notice{background:#f0f5f9;border-left:4px solid var(--blue);padding:12px 14px;border-radius:7px;color:#405468;font-size:13px;margin:4px 0 18px}.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#526273;margin:16px 0}.consent input{width:auto;margin-top:4px}.btn{background:var(--blue);color:white;border:0;border-radius:8px;padding:13px 20px;font:700 15px inherit;cursor:pointer;width:100%}.btn:hover{background:#194f7a}.btn:disabled{opacity:.55;cursor:not-allowed}.status{display:none;margin-top:16px;padding:13px;border-radius:8px;background:#edf7f1;color:#145b3d}.small{font-size:12px;color:var(--muted)}.foot{text-align:center;padding:0 16px 30px;color:var(--muted);font-size:12px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="brand">ConsentCheck</div><h1>Report a Dark Pattern</h1><p>Help bring attention to website designs that may make privacy choices confusing, misleading or difficult.</p><span class="tag">Community reporting portal</span></div></header>
+<main><p class="intro">Complete the form below to send an observation to the website's contact address. Please describe what you saw, rather than assuming the website has broken the law.</p>
+<section class="card">
+<form id="reportForm" method="POST" enctype="multipart/form-data" novalidate>
+<div class="grid">
+<div class="field"><label for="reporter">Your name (optional)</label><input id="reporter" name="Reporter name" autocomplete="name" placeholder="Name"></div>
+<div class="field"><label for="replyEmail">Your email (optional)</label><input id="replyEmail" name="Reporter email" type="email" autocomplete="email" placeholder="you@example.com"><div class="hint">Include this if the website owner needs to ask you a question.</div></div>
+<div class="field"><label for="site">Website name <span class="required">*</span></label><input id="site" name="Website name" required placeholder="e.g. Example Store"></div>
+<div class="field"><label for="url">Website URL <span class="required">*</span></label><input id="url" name="Website URL" type="url" required placeholder="https://example.com"></div>
+<div class="field full"><label for="owner">Website owner's contact email <span class="required">*</span></label><input id="owner" type="email" required placeholder="privacy@example.com"><div class="hint">Use a published privacy, support or contact email belonging to the website. This is the report destination.</div></div>
+<div class="field"><label for="date">Date observed <span class="required">*</span></label><input id="date" name="Date observed" type="date" required></div>
+<div class="field"><label for="pattern">Suspected pattern <span class="required">*</span></label><select id="pattern" name="Suspected dark pattern" required><option value="">Choose one</option><option>Reject option hidden or missing</option><option>Accept button more prominent than reject</option><option>Optional cookies appear pre-selected</option><option>Confusing or misleading wording</option><option>Rejecting requires more steps</option><option>Repeated prompts or nagging</option><option>Consent-or-pay design</option><option>Other / unsure</option></select></div>
+<div class="field"><label for="region">Country / region</label><input id="region" name="Country or region" placeholder="e.g. Nigeria"></div>
+<div class="field"><label for="device">Device and browser</label><input id="device" name="Device and browser" placeholder="e.g. iPhone / Safari"></div>
+<div class="field full"><label for="description">What did you observe? <span class="required">*</span></label><textarea id="description" name="Observation" required placeholder="Describe what appeared on the screen. For example: The first consent screen displayed an Accept All button, but no Reject option was visible."></textarea></div>
+<div class="field full"><label for="evidence">Evidence link (optional)</label><input id="evidence" name="Evidence link" type="url" placeholder="https://..."><div class="hint">Paste a link to a screenshot or other evidence. Do not include passwords, private account information or sensitive personal data.</div></div>
+<div class="field full"><label for="steps">How can the observation be reproduced? (optional)</label><textarea id="steps" name="Steps to reproduce" placeholder="1. Open the website. 2. Wait for the consent notice. 3. Compare the visible choices."></textarea></div>
+</div>
+<div class="notice"><strong>Important:</strong> A report is an observation for the website owner to review. ConsentCheck does not independently verify the report or decide whether a law has been broken. Only submit information you are comfortable sharing with the website owner and the email-processing service.</div>
+<label class="consent"><input id="agree" type="checkbox" required><span>I understand that the details I submit, including the contact email I provide for the website owner, will be sent to that address through FormSubmit to deliver this report.</span></label>
+<button class="btn" id="sendBtn" type="submit">Send report to website owner</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</form>
+<hr><p class="small"><strong>How it works:</strong> ConsentCheck formats the information and sends it through FormSubmit to the website owner's email. On first use for a recipient, FormSubmit may require that recipient to confirm the form activation before submissions are forwarded. The form must be hosted online; opening this file directly from your device will not send reports.</p>
+</section></main>
+<div class="foot">ConsentCheck is an academic prototype for reporting potentially problematic consent-interface designs.</div>
+<script>
+const form=document.getElementById('reportForm');
+const dateInput=document.getElementById('date');
+dateInput.value=new Date().toISOString().slice(0,10);
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ const owner=document.getElementById('owner').value.trim();
+ const url=document.getElementById('url').value.trim();
+ if(!form.reportValidity()) return;
+ try { const parsed=new URL(url); if(!['http:','https:'].includes(parsed.protocol)) throw new Error(); }
+ catch { document.getElementById('url').setCustomValidity('Enter a valid website URL starting with https://'); document.getElementById('url').reportValidity(); document.getElementById('url').setCustomValidity(''); return; }
+ if(!document.getElementById('agree').checked){document.getElementById('agree').focus();return;}
+ const fd=new FormData(form);
+ fd.set('_subject','ConsentCheck dark-pattern observation: '+document.getElementById('site').value.trim());
+ fd.set('_template','table');
+ fd.set('_captcha','true');
+ fd.set('_replyto',document.getElementById('replyEmail').value.trim());
+ const outgoing=document.createElement('form'); outgoing.method='POST'; outgoing.enctype='multipart/form-data'; outgoing.action='https://formsubmit.co/'+owner;
+ for(const [key,value] of fd.entries()) { if(key==='_captcha'||key==='_template'||key==='_subject'||key==='_replyto') continue; const input=document.createElement('input'); input.type='hidden'; input.name=key; input.value=value; outgoing.appendChild(input); }
+ for(const key of ['_subject','_template','_captcha','_replyto']) {const input=document.createElement('input');input.type='hidden';input.name=key;input.value=fd.get(key);outgoing.appendChild(input);}
+ document.body.appendChild(outgoing);
+ document.getElementById('sendBtn').disabled=true;
+ document.getElementById('sendBtn').textContent='Sending…';
+ outgoing.submit();
+});
+</script>
+</body></html>
